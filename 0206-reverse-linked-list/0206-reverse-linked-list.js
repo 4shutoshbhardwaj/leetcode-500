@@ -10,24 +10,17 @@
  * @return {ListNode}
  */
 var reverseList = function(head) {
-    if(!head||!head.next)return head;
-    let f=head;
-    let s=head.next;
-    let t=s.next;
-    f.next=null;
-    s.next=f;
-    f=s;
-    s=t;
-    if(!s)return f;
-    // console.log(f,s,t);
-    t=s.next;
-    while(t){
-        s.next=f;
-        f=s;
-        s=t;
-        t=s.next;
+    if(!head)return head;
+    let prev=null;
+    let curr=head;
+    let next=head.next;
+    while(next){
+        curr.next=prev;
+        prev=curr;
+        curr=next;
+        next=next.next;
     }
-    s.next=f;
-    // console.log(f,s,t);
-    return s;
+    curr.next=prev;
+    // console.log(curr,prev,next);
+    return curr;
 };
