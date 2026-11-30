@@ -5,32 +5,34 @@
  */
 var characterReplacement = function(s, k) {
     let obj={};
+    let j=0;
+    let i=0;
     let max=0;
-    for(let i=0;i<s.length;i++){
-        if(obj[s[i]]==undefined){
-            obj[s[i]]=1;
+    let res=0;
+    while(j<s.length){
+        if(obj[s[j]]==undefined){
+            obj[s[j]]=1;
+        }else{
+            obj[s[j]]++;
         }
-    }
-    for(let q in obj){
-        let i=0;
-        let j=0;
-        let n=k;
-        while(j<s.length){
-            if(q!=s[j]&&n>0){
-                n--;
-                j++;
-            }else if(q==s[j]){
-                j++;
-            }else if(q!=s[i]&&n==0){
-                max=Math.max(max,j-i);
-                i++;
-                n++;
-            }else if(q==s[i]&&n==0){
-                max=Math.max(max,j-i);
+        if(obj[s[j]]>max){
+            max=obj[s[j]];
+        }
+        if((((j-i)+1)-max)>k){
+            while((((j-i)+1)-max)>k){
+                obj[s[i]]--;
                 i++;
             }
+            for(let k in obj){
+                if(max<obj[k]){
+                    max=obj[k];
+                }
+            }
         }
-        max=Math.max(max,j-i);
+        res=j-i+1;
+        // console.log(obj,i,j,max,res);
+        j++;
     }
-    return max;
+    // console.log(res);
+    return res;
 };
