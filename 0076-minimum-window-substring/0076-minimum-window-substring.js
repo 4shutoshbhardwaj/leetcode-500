@@ -5,39 +5,50 @@
  */
 var minWindow = function(s, t) {
     let obj={};
-    let allIncluded={};
-    let ans="";
-    for(let i=0;i<t.length;i++){
-        if(obj[t[i]]==undefined){
-            obj[t[i]]=1;
+    let i=0;;
+    let j=0;
+    let sIdx=-1;
+    for(let k=0;k<t.length;k++){
+        if(obj[t[k]]==undefined){
+            obj[t[k]]=1;
         }else{
-            obj[t[i]]++;
+            obj[t[k]]++;
         }
     }
-    let flag=false;
-    let i=0;
     let count=0;
-    let min=Infinity;
-    for(let j=0;j<s.length;j++){
-        if(allIncluded[s[j]]==undefined){
-            allIncluded[s[j]]=1;
-        }else{
-            allIncluded[s[j]]++;
-        }
-        if(obj[s[j]]&&allIncluded[s[j]]<=obj[s[j]]){
+    let maxLen=Infinity;
+    while(j<s.length){
+        if(obj[s[j]]>0){
+            obj[s[j]]--;
             count++;
+        }else if(obj[s[j]]==undefined){
+            obj[s[j]]=-1;
+        }else{
+            obj[s[j]]--;
         }
-        while(count==t.length){
-            if(j-i+1<min){
-                min=j-i+1;
-                ans=s.slice(i,j+1);
+        if(count==t.length){
+            while(count==t.length){
+                // console.log(obj,i,j,count,maxLen);
+                if(obj[s[i]]==0){
+                    if(maxLen>(j-i+1)){
+                        maxLen=j-i+1;
+                        sIdx=i;
+                    }
+                    obj[s[i]]++;
+                    count--;
+                }else{
+                    if(maxLen>(j-i+1)){
+                        maxLen=j-i+1;
+                        sIdx=i;
+                    }
+                    obj[s[i]]++; 
+                }
+                i++;
             }
-            allIncluded[s[i]]--;
-            if(obj[s[i]]&&allIncluded[s[i]]<obj[s[i]]){
-                count--;
-            }
-            i++;
         }
+        j++;
     }
-    return ans;
+    // console.log(maxLen,sIdx);
+    if(sIdx==-1)return "";
+    return s.slice(sIdx,sIdx+maxLen);
 };
