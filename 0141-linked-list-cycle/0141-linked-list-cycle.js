@@ -11,13 +11,12 @@
  * @return {boolean}
  */
 var hasCycle = function(head) {
-    if(!head)return false;
     let s=head;
     let f=head;
-    while(f.next&&f.next.next){
+    while(s&&f&&f.next){
         s=s.next;
         f=f.next.next;
-        if(f.next==s.next&&f.val==s.val)return true;
+        if(s==f)return true;
     }
     return false;
 };
