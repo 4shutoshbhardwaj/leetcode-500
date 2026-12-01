@@ -12,19 +12,14 @@
  * @return {boolean}
  */
 var isSameTree = function(p, q) {
-    let result=true;
-    function identical(p,q){
-        if((p&&!q)||(q&&!p)){
-            result=false;
-            return;
-        }else if(!q&&!p)return;
-        if(q.val!=p.val){
-            result=false;
-            return;
-        }
-        identical(p.left,q.left);
-        identical(p.right,q.right);
+    function func(q,p){
+        if(!q&&!p)return true;
+        if(!q&&p)return false;
+        if(q&&!p)return false;
+        if(q.val!=p.val)return false;
+        let a=func(q.left,p.left);
+        let b=func(q.right,p.right);
+        return a&&b;
     }
-    identical(p,q);
-    return result;
+    return func(q,p);
 };
