@@ -11,8 +11,11 @@
  * @return {number}
  */
 var maxDepth = function(root) {
-    if(!root)return 0
-    let rh = maxDepth(root.right)
-    let lh = maxDepth(root.left)
-    return 1 + Math.max(rh,lh)
+    function func(root){
+        if(!root)return 0;
+        let l=1+func(root.left);
+        let r=1+func(root.right);
+        return Math.max(l,r);
+    }
+    return func(root);
 };
