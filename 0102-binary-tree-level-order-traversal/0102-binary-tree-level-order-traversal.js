@@ -11,22 +11,24 @@
  * @return {number[][]}
  */
 var levelOrder = function(root) {
-    let result=[];
-    if(!root)return result;
+    if(!root)return [];
     let q=[root];
+    let ans=[];
     while(q.length>0){
         let arr=[];
-        result.push([]);
+        let n=q.length;
+        ans.push([]);
         for(let i=0;i<q.length;i++){
-            result[result.length-1].push(q[i].val);
             if(q[i].left){
                 arr.push(q[i].left);
             }
             if(q[i].right){
                 arr.push(q[i].right);
             }
+            ans[ans.length-1].push(q[i].val);
         }
         q=arr;
     }
-    return result;
+    // console.log(ans);
+    return ans;
 };
