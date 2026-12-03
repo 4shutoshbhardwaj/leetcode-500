@@ -12,18 +12,13 @@
  * @return {number}
  */
 var kthSmallest = function(root, k) {
-    let count=0;
-    let ans;
-    function func(node){
-        if(!node)return;
-        func(node.left);
-        count++;
-        if(count==k){
-            ans=node.val;
-            return;
-        }
-        func(node.right);
+    let arr=[];
+    function func(root){
+        if(!root)return;
+        func(root.left);
+        arr.push(root.val);
+        func(root.right);
     }
     func(root);
-    return ans;
+    return arr[k-1];
 };
