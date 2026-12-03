@@ -14,30 +14,28 @@
 var buildTree = function(preorder, inorder) {
     let primaryNode=new TreeNode(preorder[0]);
     function func(preorder,inorder,node){
-        // console.log(preorder,inorder,node);
-        if((preorder.length==0))return;
-        let midI;
+        if(preorder.length==0)return;
+        let mid;
         for(let i=0;i<inorder.length;i++){
-            if(node.val==inorder[i]){
-                midI=i;
+            if(inorder[i]==preorder[0]){
+                mid=i;
                 break;
             }
         }
-        let inorderLeft=inorder.slice(0,midI);
-        let inorderRight=inorder.slice(midI+1);
-        let preorderLeft=preorder.slice(1,inorderLeft.length+1);
-        let preorderRight=preorder.slice(inorderLeft.length+1);
-        // console.log(inorderLeft,inorderRight,preorderLeft,preorderRight);
-        if(preorderLeft.length>=1){
+        let preorderLeft=preorder.slice(1,mid+1);
+        let preorderRight=preorder.slice(mid+1);
+        let inorderLeft=inorder.slice(0,mid);
+        let inorderRight=inorder.slice(mid+1);
+        // console.log(preorderLeft,inorderLeft,preorderRight,inorderRight,node,mid);
+        if(preorderLeft.length>0){
             node.left=new TreeNode(preorderLeft[0]);
             func(preorderLeft,inorderLeft,node.left);
         }
-        if(preorderRight.length>=1){
+        if(preorderRight.length>0){
             node.right=new TreeNode(preorderRight[0]);
             func(preorderRight,inorderRight,node.right);
         }
     }
     func(preorder,inorder,primaryNode);
-    // console.log(primaryNode);
     return primaryNode;
 };
