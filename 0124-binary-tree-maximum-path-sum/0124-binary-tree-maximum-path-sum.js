@@ -12,13 +12,13 @@
  */
 var maxPathSum = function(root) {
     let max=-Infinity;
-    function maxSum(node){
-        if(!node)return 0;
-        let l=Math.max(0,maxSum(node.left));
-        let r=Math.max(0,maxSum(node.right));
-        max=Math.max(max,l+r+node.val);
-        return Math.max(l,r)+node.val;
+    function func(root){
+        if(!root)return 0;
+        let l=Math.max(0,func(root.left));
+        let r=Math.max(0,func(root.right));
+        max=Math.max(max,l+r+root.val);
+        return Math.max(l,r)+root.val;
     }
-    maxSum(root);
+    func(root);
     return max;
 };
