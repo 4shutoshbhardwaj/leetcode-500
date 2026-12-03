@@ -11,12 +11,16 @@
  * @return {boolean}
  */
 var isValidBST = function(root) {
-    function func(node,l,r){
-        if(!node)return true;
-        if(node.val<=l||node.val>=r){
-            return false;
-        }
-        return func(node.left,l,node.val)&&func(node.right,node.val,r);
+    let arr=[];
+    function func(root){
+        if(!root)return;
+        func(root.left);
+        arr.push(root.val);
+        func(root.right);
     }
-    return func(root,-Infinity,Infinity);
+    func(root);
+    for(let i=0;i<arr.length-1;i++){
+        if(arr[i]>=arr[i+1])return false;
+    }
+    return true;
 };
