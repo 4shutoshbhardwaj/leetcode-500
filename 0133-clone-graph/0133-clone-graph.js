@@ -11,11 +11,11 @@
  * @return {_Node}
  */
 var cloneGraph = function(node) {
-    if(node==null)return null;
+    if(!node)return null;
     let obj={};
     let q=[node];
     let z=0;
-    obj[node.val]=new _Node(node.val);
+    obj[node.val]=new _Node(node.val)
     while(z<q.length){
         let curr=q[z];
         let val=curr.val;
