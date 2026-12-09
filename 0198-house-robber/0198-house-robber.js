@@ -3,14 +3,17 @@
  * @return {number}
  */
 var rob = function(nums) {
-    let arr=Array(nums.length).fill(-1);
-    function func(i){
-        if(i>=nums.length)return 0;
-        if(arr[i]!=-1)return arr[i];
-        let a=nums[i]+func(i+2);
-        let b=func(i+1);
-        arr[i]=Math.max(a,b);
-        return arr[i];
+    let max=0;
+    let arr=Array(nums.length);
+    function func(n){
+        if(n>=nums.length)return 0;
+        if(arr[n]!=undefined)return arr[n];
+        let a=nums[n]+func(n+2);
+        let b=func(n+1);
+        max=Math.max(a,b);
+        arr[n]=max;
+        return arr[n];
     }
-    return func(0);
+    func(0);
+    return max;
 };
