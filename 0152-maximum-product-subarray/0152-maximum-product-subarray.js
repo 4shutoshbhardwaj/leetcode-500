@@ -3,17 +3,22 @@
  * @return {number}
  */
 var maxProduct = function(nums) {
-    let maxSum=-Infinity;
-    for(let i=0;i<nums.length;i++){
-        let temp=1;
-        for(let j=i;j<nums.length;j++){
-            temp=temp*nums[j];
-            if(temp>maxSum){
-                maxSum=temp;
-            }
-        }
+    let arr=Array(nums.length).fill(Array(2).fill(null));
+    function func(n){
+        if(n==nums.length)return [1,1];
+        if(arr[n][0]!==null)return arr[n];
+        let [maxi,mini]=func(n+1);
+        maxi=nums[n]*maxi;
+        mini=nums[n]*mini;
+        arr[n]=[
+            Math.max(nums[n],maxi,mini),
+            Math.min(nums[n],maxi,mini)
+        ]
+        return arr[n]; 
     }
-    return maxSum;
+    let max=-Infinity;
+    for(let i=0;i<nums.length;i++){
+        max=Math.max(max,func(i)[0]);
+    }
+    return max;
 };
-
-// 1,-2,3,-4,5,-6,7,-8,9,10,23,100,1000
