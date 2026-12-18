@@ -3,16 +3,14 @@
  * @return {number}
  */
 var maxSubArray = function(nums) {
-    let maxSum=-Infinity;
     let sum=0;
+    let max=-Infinity;
     for(let i=0;i<nums.length;i++){
         sum+=nums[i];
-        if(maxSum<sum){
-            maxSum=sum;
-        }
+        max=Math.max(max,sum);
         if(sum<0){
             sum=0;
         }
     }
-    return maxSum;
-}
+    return max;
+};
